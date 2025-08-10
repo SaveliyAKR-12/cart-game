@@ -1,0 +1,81 @@
+from random import choice
+from time import sleep as s
+
+gul = {
+    'Здоровье':10,
+    'Сила':8
+}
+human = {
+    'Здоровье':3,
+    'Сила':2
+}
+t_rex = {
+    'Здоровье':10,
+    'Сила':8
+}
+ork = {
+    'Здоровье':3,
+    'Сила':2
+}
+elf = {
+    'Здоровье':5,
+    'Сила':4
+}
+monst = {
+    'Здоровье':5,
+    'Сила':4
+}
+
+cards = [gul,monst,human]
+cards_comp = [elf,ork,t_rex]
+
+while True:
+    if len(cards) == 0:
+        print('Вы проиграли!')
+        break
+    if len(cards_comp) == 0:
+        print('Вы проиграли!')
+        break
+    card = input('Какую ты карту ты хочешь выбрать') 
+    comp = choice(cards_comp)
+    if card == 'Гуль':
+        card = gul
+        print('Ваша карта:', card)
+    elif card == 'Монстор':
+        card = monst
+        print('Ваша карта:', card)
+    elif card == 'Человек':
+        card = human
+        print('Ваша карта:', card)
+    elif card == 'Эльф':
+        card = elf
+        print('Ваша карта:', card)
+    elif card == 'Орк':
+        card = ork
+        print('Ваша карта:', card)
+    elif card == 'Т рекс':
+        card = t_rex
+        print('Ваша карта:', card)
+    s(0.5)
+    print('Карта противника: ', comp)
+    while True:
+        print('Вы атакуете!')
+        s(2)
+        if card['Сила'] >=comp['Здоровье']:
+            print('Противник повержен!')
+            cards_comp.remove(comp)
+            break
+        if card['Сила'] < comp['Здоровье']:
+            print('Противник ранен')
+            comp['Здоровье'] = comp['Здоровье'] - card['Сила']
+            print(comp)
+            print('Ход противника!')
+            s(2)
+            if comp['Сила'] >= card['Здоровье']:
+                print('Ваша карта проиграла')
+                cards.remove(card)
+                break
+            elif comp['Сила'] < card['Здоровье']:
+                print('Вы ранены')
+                card['Здоровье'] = card['Здоровье'] - comp['Сила']
+                print(card)
